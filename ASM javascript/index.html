@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+    <div class="header-top">
+        <h1 class="logo">Xuân Thức Fashion</h1>
+
+        <!--  THÊM Ô TÌM KIẾM VÀO ĐÂY -->
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." autocomplete="off">
+            <button id="search-btn">Tìm</button>
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <a href="cart.html" class="cart-link">
+             Giỏ hàng (<span id="cart-count">0</span>)
+        </a>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="category.html?cat=new">Sản phẩm mới</a>
+        <a href="category.html?cat=hot">Sản phẩm hot</a>
+        <a href="category.html?cat=sale">Khuyến mãi</a>
+        <a href="contact.html">Liên hệ</a>
+        <a href="login.html">Đăng nhập</a>   <!-- ⚠️ THÊM LINK ĐĂNG NHẬP -->
+    </nav>
+</header>
+
+    <!-- ===== SLIDER/BANNER (Y1.3) ===== -->
+    <div class="slider-container">
+        <div class="slider-track" id="slider-track">
+            <div class="slide">
+                <img src="https://vudigital.co/wp-content/uploads/2021/08/logo-lv-va-lich-su-hinh-thanh-bieu-tuong-hang-thoi-trang-louis-vuitton-tu-1800-2.jpg" alt="Banner 1">
+            </div>
+            <div class="slide">
+                <img src="https://file.hstatic.net/200000456445/file/polo_ralph_lauren___ralph_lauren_children_logo_3b1dac55b45f45658e994d7e36cc4858_2048x2048.png" alt="Banner 2">
+            </div>
+            <div class="slide">
+                <img src="https://dl.pew.vn/photo/2021/08/23/thuong-hieu-burberry-01.jpg?v=1629698420" alt="Banner 3">
+            </div>
+        </div>
+        <button class="slider-btn prev-btn" id="prev-btn">❮</button>
+        <button class="slider-btn next-btn" id="next-btn">❯</button>
+        <div class="slider-dots" id="slider-dots"></div>
+    </div>
+
+    <!-- ===== FLASH SALE COUNTDOWN (Y1.6) ===== -->
+    <section class="flash-sale-section">
+        <div class="flash-sale-header">
+            <h2>SALE - KHUYẾN MÃI</h2>
+        </div>
+
+        <div id="countdown" class="countdown-container">
+            <div class="countdown-item">
+                <span id="days" class="countdown-number">00</span>
+                <span class="countdown-label">Ngày</span>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <span id="hours" class="countdown-number">00</span>
+                <span class="countdown-label">Giờ</span>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <span id="minutes" class="countdown-number">00</span>
+                <span class="countdown-label">Phút</span>
+            </div>
+            <div class="countdown-separator">:</div>
+            <div class="countdown-item">
+                <span id="seconds" class="countdown-number">00</span>
+                <span class="countdown-label">Giây</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DANH SÁCH SẢN PHẨM (Y1.2.1) ===== -->
+    <main>
+        <section class="product-section">
+            <h2>Sản phẩm mới</h2>
+            <div class="product-list" id="list-new"></div>
+        </section>
+
+        <section class="product-section">
+            <h2>Sản phẩm Hot</h2>
+            <div class="product-list" id="list-hot"></div>
+        </section>
+
+        <section class="product-section">
+            <h2>Sản phẩm Khuyến mãi</h2>
+            <div class="product-list" id="list-sale"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; Xuân Thức Fashion.</p>
+    </footer>
+
+    <!-- ===== NHÚNG JS - ĐÚNG THỨ TỰ ===== -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/search.js"></script>       <!-- ⚠️ THÊM DÒNG NÀY -->
+<script src="js/auth.js"></script>         <!-- ⚠️ THÊM DÒNG NÀY -->
+</body>
+</html>

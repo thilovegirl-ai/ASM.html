@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kết quả tìm kiếm - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+        <header>
+        <h1>Xuân Thức Fashion</h1>
+        
+        <!-- Thanh tìm kiếm -->
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            
+            <!-- Logic Đăng nhập/Đăng xuất tự động -->
+            <span id="nav-auth"></span>
+
+            <!-- Nút Giỏ Hàng (Đã bọc thẻ <a>) -->
+            <a href="cart.html" class="cart-btn">
+                🛒 Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1200px; margin: 20px auto; padding: 0 15px;">
+        <h2 id="search-title" style="margin-bottom: 20px;">Kết quả tìm kiếm</h2>
+        <div class="product-list" id="search-results-page"></div>
+        <p id="no-result" style="display:none; text-align:center; color:#999; font-size:18px; margin-top:50px;">Không tìm thấy sản phẩm nào!</p>
+    </main>
+
+    <footer><p>&copy; 2026 Xuân Thức Fashion.</p></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/search-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <header>
+    <div class="header-top">
+        <h1 class="logo">Xuân Thức Fashion</h1>
+
+        <!-- ⚠️ THÊM Ô TÌM KIẾM VÀO ĐÂY -->
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." autocomplete="off">
+            <button id="search-btn">Tìm</button>
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <a href="cart.html" class="cart-link">
+             Giỏ hàng (<span id="cart-count">0</span>)
+        </a>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="category.html?cat=new">Sản phẩm mới</a>
+        <a href="category.html?cat=hot">Sản phẩm hot</a>
+        <a href="category.html?cat=sale">Khuyến mãi</a>
+        <a href="contact.html">Liên hệ</a>
+        <a href="login.html">Đăng nhập</a>   <!-- ⚠️ THÊM LINK ĐĂNG NHẬP -->
+    </nav>
+</header>
+
+    <main>
+        <h2 class="page-title">Liên hệ với chúng tôi</h2>
+
+        <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+                <label for="fullname">Họ và tên <span class="required">*</span></label>
+                <input type="text" id="fullname" name="fullname" placeholder="Nguyễn Văn A">
+                <span class="error-message" id="error-fullname"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="email@example.com">
+                <span class="error-message" id="error-email"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Số điện thoại <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="0912345678">
+                <span class="error-message" id="error-phone"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Nội dung <span class="required">*</span></label>
+                <textarea id="message" name="message" rows="5" placeholder="Nhập nội dung..."></textarea>
+                <span class="error-message" id="error-message"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Gửi liên hệ</button>
+        </form>
+
+        <div id="form-success" class="form-success" style="display:none;">
+             Cảm ơn bạn! Chúng tôi sẽ liên hệ lại sớm nhất.
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Xuân Thức Fashion.</p>
+    </footer>
+
+    <script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/validation.js" defer></script>
+<script src="js/search.js" defer></script>       <!-- ⚠️ THÊM -->
+<script src="js/auth.js" defer></script>         <!-- ⚠️ THÊM -->
+</body>
+</html>

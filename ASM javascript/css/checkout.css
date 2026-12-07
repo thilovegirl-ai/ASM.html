@@ -1,0 +1,293 @@
+/* css/checkout.css - CSS cho thanh toán QR Code */
+
+/* ===== MODAL OVERLAY ===== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+/* ===== MODAL BOX ===== */
+.modal-box {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ===== MODAL HEADER ===== */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+/* ===== MODAL BODY ===== */
+.modal-body {
+    padding: 25px;
+}
+
+/* ===== THÔNG TIN ĐƠN HÀNG ===== */
+.order-info {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.order-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.order-info-row:last-child {
+    border-bottom: none;
+    font-size: 16px;
+    font-weight: bold;
+    color: #e74c3c;
+    padding-top: 12px;
+    margin-top: 5px;
+    border-top: 2px solid #ddd;
+}
+
+.order-info-row span:first-child {
+    color: #666;
+}
+
+.order-info-row span:last-child {
+    color: #333;
+    font-weight: 600;
+}
+
+/* ===== QR CODE ===== */
+.qr-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.qr-section h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.qr-code-wrapper {
+    display: inline-block;
+    padding: 15px;
+    background: #fff;
+    border: 2px solid #e74c3c;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.qr-code-wrapper img {
+    display: block;
+    width: 220px;
+    height: 220px;
+}
+
+.bank-info {
+    background: #ecf0f1;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #333;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.bank-info strong {
+    color: #e74c3c;
+}
+
+.bank-info .copy-btn {
+    background: #3498db;
+    color: #fff;
+    border: none;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    margin-left: 5px;
+    transition: background 0.3s;
+}
+
+.bank-info .copy-btn:hover {
+    background: #2980b9;
+}
+
+/* ===== NÚT HÀNH ĐỘNG ===== */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-confirm-payment {
+    flex: 1;
+    padding: 14px;
+    background: #27ae60;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-confirm-payment:hover {
+    background: #229954;
+}
+
+.btn-cancel-payment {
+    flex: 1;
+    padding: 14px;
+    background: #95a5a6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-cancel-payment:hover {
+    background: #7f8c8d;
+}
+
+/* ===== THÔNG BÁO THÀNH CÔNG ===== */
+.success-screen {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.success-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.success-screen h2 {
+    color: #27ae60;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.success-screen p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.success-screen .order-code {
+    display: inline-block;
+    background: #f9f9f9;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.btn-back-home {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #e74c3c;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.btn-back-home:hover {
+    background: #c0392b;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 500px) {
+    .modal-box {
+        max-height: 95vh;
+    }
+    .qr-code-wrapper img {
+        width: 180px;
+        height: 180px;
+    }
+    .modal-header h2 {
+        font-size: 16px;
+    }
+}

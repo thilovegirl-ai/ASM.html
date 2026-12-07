@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử đơn hàng - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+    <style>
+        .order-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #e74c3c;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .order-item img { width: 50px; height: 50px; border-radius: 4px; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header style="background: #222; padding: 20px; text-align: center; color: white;">
+        <h1>Xuân Thức Fashion</h1>
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+        <nav style="margin-top: 15px; display: flex; justify-content: center; gap: 20px;">
+            <a href="index.html" style="color: white; text-decoration: none;">Trang chủ</a>
+            <a href="category.html?cat=new" style="color: white; text-decoration: none;">Sản phẩm mới</a>
+            <a href="category.html?cat=hot" style="color: white; text-decoration: none;">Sản phẩm hot</a>
+            <a href="contact.html" style="color: white; text-decoration: none;">Liên hệ</a>
+            <a href="orders.html" style="color: #f1c40f; text-decoration: none; font-weight: bold;">Đơn hàng của tôi</a>
+            <span id="nav-auth" style="display: flex; gap: 15px; align-items: center;"></span>
+            <a href="cart.html" class="cart-btn" style="background-color: #e74c3c; padding: 8px 15px; border-radius: 5px; color: white; text-decoration: none; font-weight: bold;">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main style="max-width: 900px; margin: 40px auto; padding: 0 15px; min-height: 50vh;">
+        <h2 style="margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px;">Lịch Sử Đơn Hàng</h2>
+        <div id="order-list"></div>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; background: #222; color: white;">
+        <p>&copy; 2026 Xuân Thức Fashion.</p>
+    </footer>
+
+    <!-- POPUP HỦY ĐƠN -->
+    <div id="cancel-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background: #fff; padding: 25px; border-radius: 10px; width: 90%; max-width: 450px; position: relative;">
+            <span onclick="closeCancelModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999;">&times;</span>
+            <h3 style="text-align: center; margin-bottom: 20px; color: #e74c3c;">Lý do hủy đơn hàng</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                <label><input type="radio" name="cancel-reason" value="Thay đổi địa chỉ giao hàng"> Thay đổi địa chỉ giao hàng</label>
+                <label><input type="radio" name="cancel-reason" value="Không còn nhu cầu"> Không còn nhu cầu</label>
+                <label><input type="radio" name="cancel-reason" value="Tìm được sản phẩm giá tốt hơn"> Tìm được sản phẩm giá tốt hơn</label>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button onclick="closeCancelModal()" style="padding: 10px 20px; background: #ccc; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Đóng</button>
+                <button onclick="submitCancel()" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Xác nhận hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP BÁO CÁO SỰ CỐ -->
+    <div id="report-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background: #fff; padding: 25px; border-radius: 10px; width: 90%; max-width: 450px; position: relative;">
+            <span onclick="closeReportModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999;">&times;</span>
+            <h3 style="text-align: center; margin-bottom: 20px; color: #f39c12;">Báo Cáo Sự Cố</h3>
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: bold; display: block; margin-bottom: 8px;">Lý do sự cố:</label>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <label><input type="radio" name="report-reason" value="Hàng bị rách/hư hỏng"> Hàng bị rách/hư hỏng</label>
+                    <label><input type="radio" name="report-reason" value="Giao sai mẫu mã/size"> Giao sai mẫu mã/size</label>
+                    <label><input type="radio" name="report-reason" value="Thiếu hàng so với đơn"> Thiếu hàng so với đơn</label>
+                    <label><input type="radio" name="report-reason" value="Lý do khác"> Lý do khác</label>
+                </div>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="font-weight: bold; display: block; margin-bottom: 8px;">Mô tả chi tiết thêm (nếu có):</label>
+                <textarea id="report-detail" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;" placeholder="Vui lòng mô tả rõ hơn..."></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button onclick="closeReportModal()" style="padding: 10px 20px; background: #ccc; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Hủy</button>
+                <button onclick="submitReport()" style="padding: 10px 20px; background: #f39c12; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">Gửi Báo Cáo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT XỬ LÝ -->
+    <script>
+        let currentOrderIdToCancel = null;
+        let currentOrderIdToReport = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOrders();
+            if (typeof updateAuthMenu === 'function') updateAuthMenu();
+        });
+
+        function renderOrders() {
+            const orderList = document.getElementById('order-list');
+            const orders = JSON.parse(localStorage.getItem('mens_shop_orders') || '[]');
+
+            if (orders.length === 0) {
+                orderList.innerHTML = "<p style='text-align:center; color:#999; padding: 50px;'>Bạn chưa có đơn hàng nào.</p>";
+                return;
+            }
+
+            let html = '';
+            orders.forEach(order => {
+                let itemsHtml = order.items.map(item => `
+                    <div class="order-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div>
+                            <div style="font-weight:bold">${item.name}</div>
+                            <div style="color:#666; font-size:12px">Phân loại: ${item.selectedSize || 'Mặc định'} - ${item.selectedColor || 'Mặc định'}</div>
+                            <div style="color:#e74c3c">${item.price.toLocaleString('vi-VN')} đ x ${item.quantity}</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Màu sắc trạng thái
+                let statusColor = order.status === 'Đã hủy' ? '#e74c3c' : (order.status === 'Khiếu nại' ? '#f39c12' : '#f1c40f');
+                let statusBg = order.status === 'Đã hủy' ? '#fadbd8' : (order.status === 'Khiếu nại' ? '#fdebd0' : '#f1c40f');
+                let textColor = order.status === 'Đã hủy' ? '#e74c3c' : '#333';
+
+                // Hiển thị lý do hủy/báo cáo
+                let reasonHtml = '';
+                if (order.status === 'Đã hủy' && order.cancelReason) {
+                    reasonHtml = `<div style="color: #e74c3c; font-size: 13px; margin-top: 5px; font-style: italic;">Lý do hủy: ${order.cancelReason}</div>`;
+                } else if (order.status === 'Khiếu nại' && order.reportReason) {
+                    reasonHtml = `<div style="color: #f39c12; font-size: 13px; margin-top: 5px; font-style: italic;">Đã báo cáo: ${order.reportReason}</div>`;
+                }
+
+                // Nút hành động
+                let actionButtons = '';
+                if (order.status === 'Đang xác nhận') {
+                    actionButtons = `<button onclick="openCancelModal('${order.id}')" style="margin-top: 15px; padding: 8px 15px; background: #fff; color: #e74c3c; border: 1px solid #e74c3c; border-radius: 4px; cursor: pointer; font-weight: bold;">Hủy đơn</button>`;
+                } else if (order.status === 'Đã giao') {
+                    actionButtons = `<button onclick="openReportModal('${order.id}')" style="margin-top: 15px; padding: 8px 15px; background: #f39c12; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Báo cáo sự cố</button>`;
+                }
+
+                html += `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <strong>Mã ĐH:</strong> ${order.id} <br>
+                                <span style="font-size: 13px; color: #666;">Ngày đặt: ${order.date}</span>
+                            </div>
+                            <div>
+                                <span class="status-badge" style="background: ${statusBg}; color: ${textColor};">${order.status}</span>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            ${itemsHtml}
+                        </div>
+                        <div style="text-align: right; border-top: 1px dashed #ddd; padding-top: 15px;">
+                            <div style="font-size: 14px; margin-bottom: 5px;">Người nhận: <strong>${order.customerName}</strong> - ${order.phone}</div>
+                            <div style="font-size: 14px; margin-bottom: 10px; color: #666;">Giao đến: ${order.address}</div>
+                            <div style="font-size: 18px;">Tổng tiền: <strong style="color: #e74c3c;">${order.total.toLocaleString('vi-VN')} đ</strong></div>
+                            ${reasonHtml}
+                            ${actionButtons}
+                        </div>
+                    </div>
+                `;
+            });
+            orderList.innerHTML = html;
+        }
+
+        // ===== XỬ LÝ HỦY ĐƠN =====
+        function openCancelModal(orderId) {
+            currentOrderIdToCancel = orderId;
+            document.querySelectorAll('input[name="cancel-reason"]').forEach(radio => radio.checked = false);
+            document.getElementById('cancel-modal').style.display = 'flex';
+        }
+
+        function closeCancelModal() {
+            document.getElementById('cancel-modal').style.display = 'none';
+            currentOrderIdToCancel = null;
+        }
+
+        function submitCancel() {
+            const selectedReason = document.querySelector('input[name="cancel-reason"]:checked');
+            if (!selectedReason) return alert("Vui lòng chọn một lý do hủy đơn hàng!");
+
+            let orders = JSON.parse(localStorage.getItem('mens_shop_orders') || '[]');
+            const orderIndex = orders.findIndex(o => o.id === currentOrderIdToCancel);
+            
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'Đã hủy';
+                orders[orderIndex].cancelReason = selectedReason.value;
+                localStorage.setItem('mens_shop_orders', JSON.stringify(orders));
+                closeCancelModal(); 
+                renderOrders();
+            }
+        }
+
+        // ===== XỬ LÝ BÁO CÁO SỰ CỐ =====
+        function openReportModal(orderId) {
+            currentOrderIdToReport = orderId;
+            document.querySelectorAll('input[name="report-reason"]').forEach(radio => radio.checked = false);
+            document.getElementById('report-detail').value = '';
+            document.getElementById('report-modal').style.display = 'flex';
+        }
+
+        function closeReportModal() {
+            document.getElementById('report-modal').style.display = 'none';
+            currentOrderIdToReport = null;
+        }
+
+        function submitReport() {
+            const selectedReason = document.querySelector('input[name="report-reason"]:checked');
+            if (!selectedReason) return alert("Vui lòng chọn một lý do sự cố!");
+
+            const detail = document.getElementById('report-detail').value.trim();
+            const fullReason = detail ? `${selectedReason.value} - Chi tiết: ${detail}` : selectedReason.value;
+
+            let orders = JSON.parse(localStorage.getItem('mens_shop_orders') || '[]');
+            const orderIndex = orders.findIndex(o => o.id === currentOrderIdToReport);
+            
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'Khiếu nại';
+                orders[orderIndex].reportReason = fullReason;
+                localStorage.setItem('mens_shop_orders', JSON.stringify(orders));
+                
+                document.getElementById('report-modal').style.display = 'none';
+                alert("Đã gửi báo cáo sự cố! Admin sẽ sớm liên hệ với bạn.");
+                renderOrders();
+            }
+        }
+    </script>
+    
+    <!-- Nhúng JS xử lý đăng nhập/giỏ hàng -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

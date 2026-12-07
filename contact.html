@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- Thêm CSS cho trang liên hệ -->
+    <style>
+        .contact-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .contact-info {
+            flex: 1;
+            background: #222;
+            color: #fff;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #f1c40f;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            font-size: 15px;
+            color: #ddd;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+
+        .contact-form-box {
+            flex: 1.2;
+            padding: 40px;
+        }
+
+        .contact-form-box h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-form-box input,
+        .contact-form-box textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .contact-form-box input:focus,
+        .contact-form-box textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .contact-form-box textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form-box button {
+            width: 100%;
+            padding: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form-box button:hover {
+            background: #c0392b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Xuân Thức Fashion</h1>
+        
+        <!-- Thanh tìm kiếm -->
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            <a href="orders.html" style="color: #f1c40f; text-decoration: underline;">Đơn hàng của tôi</a>
+            <span id="nav-auth"></span>
+            <a href="cart.html" class="cart-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <!-- Cột thông tin bên trái -->
+            <div class="contact-info">
+                <h3>Thông Tin Liên Hệ</h3>
+                <p><i>📍</i> 02 Hòa Nam 15 - Thành Phố Đà Nẵng</p>
+                <p><i>📞</i> Số điện thoại: 0862898655</p>
+                <p><i>✉️</i> Email: thilovegirl@gmail.com</p>
+                <p><i>⏰</i> Giờ làm việc: 24/7</p>
+                <p style="margin-top: 20px; font-style: italic; color: #999;">"Sự hài lòng của bạn là niềm vinh hạnh của chúng tôi!"</p>
+            </div>
+
+            <!-- Cột form bên phải -->
+            <div class="contact-form-box">
+                <h2>Gửi Tin Nhắn</h2>
+                                <form id="contact-form">
+                    <!-- Ô Họ và tên -->
+                    <input type="text" id="name" placeholder="Họ và tên của bạn (*)" required 
+                        oninvalid="this.setCustomValidity('Vui lòng nhập phản hồi')" 
+                        oninput="this.setCustomValidity('')">
+                    
+                    <!-- Ô Email -->
+                    <input type="email" id="email" placeholder="Địa chỉ Email (*)" required 
+                        oninvalid="this.setCustomValidity('Vui lòng nhập phản hồi')" 
+                        oninput="this.setCustomValidity('')">
+                    
+                    <!-- Ô Nội dung -->
+                    <textarea id="message" placeholder="Nội dung tin nhắn... (*)" required 
+                        oninvalid="this.setCustomValidity('Vui lòng nhập phản hồi')" 
+                        oninput="this.setCustomValidity('')"></textarea>
+                    
+                    <button type="submit">Gửi Tin Nhắn</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Xuân Thức Fashion.</p></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/validation.js"></script>
+        <!-- POPUP THÔNG BÁO TÙY CHỈNH -->
+    <div id="custom-alert" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background: #fff; padding: 30px; border-radius: 10px; max-width: 400px; width: 90%; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <h3 style="color: #e74c3c; margin-bottom: 15px; font-size: 20px;">🎉 Thành công!</h3>
+            <p id="custom-alert-message" style="color: #333; margin-bottom: 25px; line-height: 1.6;"></p>
+            <button onclick="document.getElementById('custom-alert').style.display='none'" style="padding: 10px 30px; background: #e74c3c; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s;">Đóng</button>
+        </div>
+    </div>
+</body>
+</html>

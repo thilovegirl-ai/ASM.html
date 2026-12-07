@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục sản phẩm - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <!-- Header dùng chung -->
+    <header>
+    <div class="header-top">
+        <h1 class="logo">Xuân Thức Fashion</h1>
+
+        <!-- ⚠️ THÊM Ô TÌM KIẾM VÀO ĐÂY -->
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." autocomplete="off">
+            <button id="search-btn">Tìm</button>
+            <div id="search-results" class="search-results"></div>
+        </div>
+
+        <a href="cart.html" class="cart-link">
+             Giỏ hàng (<span id="cart-count">0</span>)
+        </a>
+    </div>
+
+    <nav class="main-nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="category.html?cat=new">Sản phẩm mới</a>
+        <a href="category.html?cat=hot">Sản phẩm hot</a>
+        <a href="category.html?cat=sale">Khuyến mãi</a>
+        <a href="contact.html">Liên hệ</a>
+        <a href="login.html">Đăng nhập</a>   <!-- ⚠️ THÊM LINK ĐĂNG NHẬP -->
+    </nav>
+</header>
+
+    <main>
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a> / 
+            <span id="breadcrumb-category">Danh mục</span>
+        </div>
+
+        <!-- Tiêu đề danh mục -->
+        <h2 id="category-title" class="category-title">Danh mục sản phẩm</h2>
+
+        <!-- Bộ lọc và sắp xếp -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <label>Sắp xếp theo:</label>
+                <select id="sort-select">
+                    <option value="default">Mặc định</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                    <option value="price-desc">Giá giảm dần</option>
+                    <option value="name-asc">Tên A-Z</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Khoảng giá:</label>
+                <select id="price-filter">
+                    <option value="all">Tất cả</option>
+                    <option value="0-200000">Dưới 200.000đ</option>
+                    <option value="200000-500000">200.000đ - 500.000đ</option>
+                    <option value="500000-1000000">Trên 500.000đ</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="product-list" id="category-products">
+            <!-- JS render vào đây -->
+        </div>
+
+        <!-- Thông báo không có sản phẩm -->
+        <p id="no-product" class="no-product" style="display:none;">
+            Không có sản phẩm nào phù hợp.
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; Xuân Thức Fashion.</p>
+    </footer>
+
+    <script src="js/data.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/category.js" defer></script>
+<script src="js/search.js" defer></script>       <!-- ⚠️ THÊM -->
+<script src="js/auth.js" defer></script>         <!-- ⚠️ THÊM -->
+<script src="js/review.js" defer></script>       <!-- ⚠️ THÊM -->
+</body>
+</html>

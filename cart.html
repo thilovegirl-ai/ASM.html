@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+        <header>
+        <h1>Xuân Thức Fashion</h1>
+        
+        <!-- Thanh tìm kiếm -->
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            <a href="orders.html" style="color: #f1c40f; text-decoration: underline;">Đơn hàng của tôi</a>
+            
+            <!-- Logic Đăng nhập/Đăng xuất tự động -->
+            <span id="nav-auth"></span>
+
+            <!-- Nút Giỏ Hàng (Đã bọc thẻ <a>) -->
+            <a href="cart.html" class="cart-btn">
+                🛒 Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main style="max-width: 800px; margin: 40px auto; padding: 20px;">
+        <h2>Giỏ Hàng Của Bạn</h2>
+        <div id="cart-container" style="margin-top:20px;"></div>
+        <div id="cart-summary" style="text-align:right; margin-top:20px; display:none;">
+            <h3>Tổng tiền: <span id="total-price" style="color:red;"></span></h3>
+            <button onclick="checkout()" style="padding:15px 30px; background:red; color:white; border:none; font-size:16px; cursor:pointer; border-radius:5px; margin-top:10px;">Thanh Toán</button>
+        </div>
+    </main>
+
+        <!-- MODAL THANH TOÁN (GỒM FORM VÀ QR) -->
+    <div id="checkout-modal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center;">
+        <div class="modal-box" style="background: #fff; width: 90%; max-width: 500px; border-radius: 10px; overflow: hidden; max-height: 90vh; display: flex; flex-direction: column;">
+            
+            <div class="modal-header" style="padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
+                <h2 id="modal-title" style="font-size: 20px; margin: 0;">Thông tin giao hàng</h2>
+                <!-- Nút X tắt modal -->
+                <button class="modal-close" onclick="closeCheckoutModal()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+            
+            <!-- Nội dung Modal sẽ được JS thay đổi (Form hoặc QR) -->
+            <div id="checkout-modal-body" style="padding: 20px; overflow-y: auto;">
+                <!-- JS render vào đây -->
+            </div>
+
+        </div>
+    </div>
+
+    <footer><p>&copy; 2026 Xuân Thức Fashion.</p></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

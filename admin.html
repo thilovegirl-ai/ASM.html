@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Quản Trị - Xuân Thức Fashion</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { display: flex; background: #f4f4f4; height: 100vh; }
+        
+        /* CSS cho thanh menu bên trái */
+        .sidebar { width: 250px; background: #222; color: white; height: 100%; padding-top: 20px; }
+        .sidebar h2 { text-align: center; margin-bottom: 30px; color: #f1c40f; }
+        .sidebar a { display: block; color: white; padding: 15px 20px; text-decoration: none; border-bottom: 1px solid #333; cursor: pointer;}
+        .sidebar a:hover, .sidebar a.active { background: #e74c3c; }
+        
+        /* CSS cho vùng nội dung chính */
+        .main-content { flex: 1; padding: 30px; overflow-y: auto; }
+        .tab-content { display: none; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .tab-content.active { display: block; }
+        
+        /* CSS cho bảng dữ liệu */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #eee; }
+        .btn { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; }
+        .btn-primary { background: #3498db; }
+        .btn-danger { background: #e74c3c; }
+        select { padding: 5px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR MENU -->
+    <div class="sidebar">
+        <h2>ADMIN PANEL</h2>
+        <a class="active" onclick="openTab('tab-orders', this)">📦 Quản lý Đơn Hàng</a>
+        <a onclick="openTab('tab-revenue', this)">📈 Thống Kê Doanh Thu</a>
+        <a onclick="openTab('tab-users', this)">👥 Quản lý Người Dùng</a>
+        <a onclick="openTab('tab-vouchers', this)">🎟️ Quản lý Voucher</a>
+        <a onclick="openTab('tab-products', this)">👕 Quản lý Sản Phẩm</a>
+        <a href="index.html" style="margin-top: 50px; border-top: 1px solid #444;">⬅ Về Trang Chủ</a>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <div class="main-content">
+        
+        <!-- TAB 1: QUẢN LÝ ĐƠN HÀNG -->
+        <div id="tab-orders" class="tab-content active">
+            <h2>Quản Lý Đơn Hàng</h2>
+            <p>Xem các đơn đang chờ, thay đổi trạng thái đơn hàng.</p>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Mã ĐH</th>
+                        <th>Ngày đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- JS sẽ đổ dữ liệu vào đây -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TAB 2: THỐNG KÊ DOANH THU -->
+        <div id="tab-revenue" class="tab-content">
+            <h2>Thống Kê Doanh Thu</h2>
+            <label>Chọn thời gian: </label>
+            <select id="revenue-filter">
+                <option value="all">Tất cả thời gian</option>
+                <option value="today">Hôm nay</option>
+                <option value="this_week">Tuần này</option>
+                <option value="this_month">Tháng này</option>
+            </select>
+            <h3 style="margin-top: 20px; color: #e74c3c;">Tổng doanh thu: <span id="total-revenue">0 đ</span></h3>
+        </div>
+
+        <!-- TAB 3: QUẢN LÝ NGƯỜI DÙNG -->
+        <div id="tab-users" class="tab-content">
+            <h2>Danh Sách Khách Hàng</h2>
+            <table id="users-table">
+                <thead>
+                    <tr>
+                        <th>Tài khoản (SĐT/Email)</th>
+                        <th>Loại tài khoản</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- TAB 4: QUẢN LÝ VOUCHER -->
+        <div id="tab-vouchers" class="tab-content">
+            <h2>Tạo Voucher Tặng Người Dùng</h2>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                <input type="text" id="voucher-code" placeholder="Mã giảm giá (VD: XUANTHUC10)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <input type="number" id="voucher-discount" placeholder="Số tiền giảm (VNĐ)" style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <button class="btn btn-primary" onclick="createVoucher()">Tạo Voucher</button>
+            </div>
+            <ul id="voucher-list" style="list-style-type: none; padding: 0;">
+                <!-- JS render danh sách voucher -->
+            </ul>
+        </div>
+
+        <!-- TAB 5: QUẢN LÝ SẢN PHẨM -->
+        <div id="tab-products" class="tab-content">
+            <h2>Quản Lý Món Hàng (Sản phẩm)</h2>
+            <p>Thêm mới, sửa thông tin hoặc tạm ngưng bán.</p>
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Trạng thái</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- NHÚNG JS -->
+    <script src="js/data.js"></script>
+        <!-- CHẶN TRUY CẬP TRÁI PHÉP -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('mens_shop_current_user'));
+            if (!currentUser || currentUser.role !== 'ADMIN') {
+                alert("Bạn không có quyền truy cập trang này! Vui lòng đăng nhập bằng tài khoản Admin.");
+                window.location.href = 'login.html';
+                return;
+            }
+        });
+    </script>
+    
+    <!-- Code cũ của bạn -->
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi tiết sản phẩm - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+        <header>
+        <h1>Xuân Thức Fashion</h1>
+        
+        <!-- Thanh tìm kiếm -->
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            
+            <!-- Logic Đăng nhập/Đăng xuất tự động -->
+            <span id="nav-auth"></span>
+
+            <!-- Nút Giỏ Hàng (Đã bọc thẻ <a>) -->
+            <a href="cart.html" class="cart-btn">
+                🛒 Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main style="max-width: 1000px; margin: 30px auto; padding: 0 15px;">
+        <!-- Chi tiết sản phẩm -->
+        <div id="product-detail" style="display: flex; gap: 30px; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"></div>
+
+        <!-- Đánh giá sản phẩm -->
+        <div style="margin-top: 40px; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <h3 style="border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Đánh giá sản phẩm</h3>
+            
+            <!-- Form đánh giá -->
+            <form id="review-form" style="margin-bottom: 30px;">
+                <div style="margin-bottom: 10px;">
+                    <label>Chọn số sao: </label>
+                    <select id="rating" style="padding: 5px;">
+                        <option value="5">5 Sao (Tuyệt vời)</option>
+                        <option value="4">4 Sao (Tốt)</option>
+                        <option value="3">3 Sao (Bình thường)</option>
+                        <option value="2">2 Sao (Tệ)</option>
+                        <option value="1">1 Sao (Rất tệ)</option>
+                    </select>
+                </div>
+                <textarea id="comment" placeholder="Nhập cảm nhận của bạn..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; height: 80px; margin-bottom: 10px;" required></textarea>
+                <button type="submit" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Gửi đánh giá</button>
+            </form>
+
+            <!-- Danh sách đánh giá -->
+            <div id="review-list"></div>
+        </div>
+    </main>
+
+    <footer><p>&copy; 2026 Xuân Thức Fashion.</p></footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/slider.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+        <header>
+        <h1>Xuân Thức Fashion</h1>
+        
+        
+        <div class="search-box" style="margin: 10px auto; max-width: 400px; display: flex;">
+            <input type="text" id="search-input" placeholder="Tìm sản phẩm..." style="flex: 1; padding: 8px; border-radius: 4px 0 0 4px; border: none; outline: none;">
+            <button onclick="window.location.href='search.html?q='+document.getElementById('search-input').value" style="padding: 8px 15px; background: #e74c3c; color: white; border: none; border-radius: 0 4px 4px 0; cursor: pointer;">🔍</button>
+            <div id="search-results" class="search-results" style="text-align: left;"></div>
+        </div>
+
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            <a href="orders.html" style="color: #f1c40f; text-decoration: underline;">Đơn hàng của tôi</a>
+            
+            <!-- Logic Đăng nhập/Đăng xuất tự động -->
+            <span id="nav-auth"></span>
+
+            <!-- Nút Giỏ Hàng (Đã bọc thẻ <a>) -->
+            <a href="cart.html" class="cart-btn">
+                🛒 Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+        <div class="slider-container">
+        <div class="slider-track" id="slider-track">
+            <!-- Ảnh 1 -->
+            <div class="slide">
+                <img src="images/banner1.jpg" alt="Banner 1">
+            </div>
+            <!-- Ảnh 2 -->
+            <div class="slide">
+                <img src="images/banner2.jpg" alt="Banner 2">
+            </div>
+            <!-- Ảnh 3 -->
+            <div class="slide">
+                <img src="images/banner3.jpg" alt="Banner 3">
+            </div>
+        </div>
+        <!-- Nút Next/Prev -->
+        <button class="slider-btn prev-btn" id="prev-btn">❮</button>
+        <button class="slider-btn next-btn" id="next-btn">❯</button>
+        <!-- Các dấu chấm (Dots) -->
+        <div class="slider-dots" id="slider-dots"></div>
+    </div>
+    <div class="flash-sale-section">
+        <h2>🔥 FLASH SALE - GIẢM ĐẾN 50%</h2>
+        <div id="countdown" class="countdown-container">
+            <div class="countdown-item"><span id="days" class="countdown-number">00</span><span>Ngày</span></div>
+            <div class="countdown-item"><span id="hours" class="countdown-number">00</span><span>Giờ</span></div>
+            <div class="countdown-item"><span id="minutes" class="countdown-number">00</span><span>Phút</span></div>
+            <div class="countdown-item"><span id="seconds" class="countdown-number">00</span><span>Giây</span></div>
+        </div>
+    </div>
+
+    <main>
+        <div class="product-section"><h2>Sản phẩm mới</h2><div class="product-list" id="list-new"></div></div>
+        <div class="product-section"><h2>Sản phẩm Hot</h2><div class="product-list" id="list-hot"></div></div>
+        <div class="product-section"><h2>Sản phẩm Khuyến mãi</h2><div class="product-list" id="list-sale"></div></div>
+    </main>
+
+    <footer><p>&copy; 2026 Xuân Thức Fashion.</p></footer>
+
+    <!-- NHÚNG JS -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/countdown.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/auth.js"></script>
+        <!-- MODAL CHỌN SIZE VÀ MÀU -->
+    <div id="quick-add-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+        <div style="background: #fff; width: 90%; max-width: 400px; padding: 25px; border-radius: 10px; position: relative;">
+            <span onclick="closeQuickModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #999;">&times;</span>
+            
+            <h3 style="margin-bottom: 15px; text-align: center; color: #333;">Chọn Phân Loại</h3>
+            
+            <!-- Khu vực chọn Size -->
+            <div class="option-group" style="margin-bottom: 15px;">
+                <label style="font-weight: bold; display: block; margin-bottom: 8px;">Kích cỡ (Size):</label>
+                <div id="modal-sizes" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+            </div>
+
+            <!-- Khu vực chọn Màu -->
+            <div class="option-group" style="margin-bottom: 20px;">
+                <label style="font-weight: bold; display: block; margin-bottom: 8px;">Màu sắc:</label>
+                <div id="modal-colors" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+            </div>
+
+            <button id="confirm-add-btn" style="width: 100%; padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;">Xác nhận thêm vào giỏ</button>
+        </div>
+    </div>
+</body>
+</html>

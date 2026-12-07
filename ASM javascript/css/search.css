@@ -1,0 +1,143 @@
+/* css/search.css - CSS cho chức năng tìm kiếm sản phẩm */
+
+/* ===== Ô TÌM KIẾM TRÊN HEADER ===== */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-radius: 25px;
+    flex: 1;
+    max-width: 400px;
+    margin: 0 20px;
+    height: 40px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px 20px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: #333;
+    height: 100%;
+    border-radius: 25px 0 0 25px;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box button {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+    height: 100%;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 0 25px 25px 0;
+    transition: background 0.3s;
+}
+
+.search-box button:hover {
+    background: #c0392b;
+}
+
+/* ===== KẾT QUẢ DROPDOWN ===== */
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    margin-top: 5px;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-items: center;
+}
+
+.search-result-item:hover {
+    background: #f9f9f9;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.search-result-info {
+    flex: 1;
+}
+
+.search-result-info h4 {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.search-result-info .price {
+    color: #e74c3c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.search-no-result {
+    padding: 20px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+}
+
+.search-view-all {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: #f4f4f4;
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: background 0.3s;
+}
+
+.search-view-all:hover {
+    background: #e74c3c;
+    color: #fff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .search-box {
+        max-width: 100%;
+        margin: 10px 0;
+    }
+    .header-top {
+        flex-wrap: wrap;
+    }
+}

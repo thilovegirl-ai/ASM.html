@@ -1,0 +1,64 @@
+/* css/category.css */
+.breadcrumb {
+    max-width: 1200px;
+    margin: 20px auto 0;
+    padding: 0 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+.breadcrumb a {
+    color: #333;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.category-title {
+    max-width: 1200px;
+    margin: 15px auto;
+    padding: 0 15px;
+    text-transform: uppercase;
+    border-left: 5px solid #e74c3c;
+    padding-left: 15px;
+}
+
+.filter-bar {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 15px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.filter-group select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.no-product {
+    max-width: 1200px;
+    margin: 30px auto;
+    text-align: center;
+    font-size: 18px;
+    color: #999;
+}

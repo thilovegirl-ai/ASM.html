@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả tìm kiếm - Xuân Thức Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/category.css">
+    <link rel="stylesheet" href="css/search.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1 class="logo">Xuân Thức Fashion</h1>
+
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Tìm sản phẩm..." autocomplete="off">
+                <button id="search-btn">Tìm</button>
+                <div id="search-results" class="search-results"></div>
+            </div>
+
+            <a href="cart.html" class="cart-link">
+                 Giỏ hàng (<span id="cart-count">0</span>)
+            </a>
+        </div>
+        <nav class="main-nav">
+            <a href="index.html">Trang chủ</a>
+            <a href="category.html?cat=new">Sản phẩm mới</a>
+            <a href="category.html?cat=hot">Sản phẩm hot</a>
+            <a href="category.html?cat=sale">Khuyến mãi</a>
+            <a href="contact.html">Liên hệ</a>
+            <a href="login.html">Đăng nhập</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a> / 
+            <span>Tìm kiếm</span>
+        </div>
+
+        <h2 id="search-title" class="category-title">Kết quả tìm kiếm</h2>
+
+        <div class="product-list" id="search-product-list">
+            <!-- JS render vào đây -->
+        </div>
+
+        <p id="no-search-result" class="no-product" style="display:none;">
+            Không tìm thấy sản phẩm nào phù hợp.
+        </p>
+    </main>
+
+    <footer>
+        <p>&copy; Xuân Thức Fashion.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/search-page.js"></script>
+</body>
+</html>
